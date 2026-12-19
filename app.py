@@ -405,6 +405,7 @@ if submitted:
     }])
 
     prediction = float(model.predict(input_data)[0])
+    prediction = max(0.0, min(20.0, prediction))
     status, title_text, description_text = get_feedback(prediction)
     tips = generate_study_tips(g1, g2, absences, studytime, failures)
 
